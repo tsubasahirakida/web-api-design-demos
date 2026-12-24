@@ -1,0 +1,123 @@
+openapi: 3.1.1
+info:
+  title: 勉強会の予約 API
+  version: 1.0.0
+paths:
+  /events/{eventId}:
+    get:
+      operationId: getEvent
+      parameters:
+        - $ref: '#/components/parameters/eventId'
+      responses:
+        '200':
+          description: 勉強会
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /events/{eventId}/reservations:
+    post:
+      operationId: createReservation
+      parameters:
+        - $ref: '#/components/parameters/eventId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note:
+                  type: string
+                  maxLength: 100
+      responses:
+        '201':
+          description: 予約
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reservation'
+        '400':
+          description: 本文を JSON として読めない
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          description: 入力の誤り
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+components:
+  parameters:
+    eventId:
+      name: eventId
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    NotFound:
+      description: 見つからない
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    # 知らない項目は無視する約束なので、additionalProperties: false は付けない
+    Event:
+      type: object
+      required: [id, title, capacity, reservedCount]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        capacity:
+          type: integer
+          description: 定員
+        reservedCount:
+          type: integer
+          description: 有効な予約の数
+    Reservation:
+      type: object
+      required: [id, eventId, status]
+      properties:
+        id:
+          type: string
+        eventId:
+          type: string
+        status:
+          type: string
+          description: >-
+            今の値は reserved と cancelled。今後、値が増えることがある。
+            知らない値は、状態が分からないものとして扱う
+          # enum にすると、値を閉じた一覧として約束することになる
+          x-extensible-enum: [reserved, cancelled]
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            required: [pointer, detail]
+            properties:
+              pointer:
+                type: string
+              detail:
+                type: string
