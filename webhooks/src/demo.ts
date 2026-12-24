@@ -16,7 +16,7 @@ const advance = (seconds: number) => (time += seconds * 1000)
 const created = () =>
   createMessage('msg_1', 'reservation.created', '2026-12-24T09:00:00Z', {
     reservationId: 'rsv_1',
-    status: 'confirmed',
+    status: 'reserved',
     version: 1,
   })
 const cancelled = () =>

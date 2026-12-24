@@ -22,7 +22,7 @@ const request = (
     },
   })
 
-const data = { reservationId: 'rsv_1', status: 'confirmed', version: 1 }
+const data = { reservationId: 'rsv_1', status: 'reserved', version: 1 }
 const { body } = createMessage('msg_1', 'reservation.created', 'x', data)
 
 describe('署名', () => {
