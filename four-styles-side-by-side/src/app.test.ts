@@ -50,3 +50,8 @@ it('満席の勉強会は予約できない', async () => {
   const res = await post('/events/evt_1/reservations', { userId: 'usr_1' })
   expect(res.status).toBe(409)
 })
+
+it('JSON-RPC は、params を省いた要求も形の誤りにしない', async () => {
+  const res = await post('/rpc', { jsonrpc: '2.0', method: 'unknown', id: 1 })
+  expect(await res.json()).toMatchObject({ error: { code: -32601 }, id: 1 })
+})

@@ -5,7 +5,8 @@ import type { Store } from './store.js'
 const request = z.object({
   jsonrpc: z.literal('2.0'),
   method: z.string(),
-  params: z.unknown(),
+  // JSON-RPC 2.0 では省略できる
+  params: z.unknown().optional(),
   id: z.union([z.string(), z.number(), z.null()]).optional(),
 })
 
