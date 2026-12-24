@@ -1,0 +1,9 @@
+version: v2
+plugins:
+  - local: protoc-gen-es
+    # 出力先は、buf generate の -o で指定する
+    out: .
+    # NodeNext では相対 import に .js が要る
+    opt:
+      - target=ts
+      - import_extension=js

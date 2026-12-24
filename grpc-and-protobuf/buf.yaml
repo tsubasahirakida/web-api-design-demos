@@ -1,0 +1,7 @@
+version: v2
+modules:
+  - path: proto
+# FILE は、生成コードが壊れる変更まで調べる（既定）
+breaking:
+  use:
+    - FILE

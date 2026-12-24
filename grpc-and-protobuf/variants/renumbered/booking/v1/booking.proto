@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package booking.v1;
+
+service BookingService {
+  rpc GetEvent(GetEventRequest) returns (GetEventResponse);
+  rpc CreateReservation(CreateReservationRequest)
+      returns (CreateReservationResponse);
+}
+
+// 変更案: reserved_count の番号を 4 から 5 に変える
+message Event {
+  string id = 1;
+  string title = 2;
+  int32 capacity = 3;
+  int32 reserved_count = 5;
+}
+
+message GetEventRequest {
+  string event_id = 1;
+}
+
+message GetEventResponse {
+  Event event = 1;
+}
+
+message CreateReservationRequest {
+  string event_id = 1;
+  string user_id = 2;
+  // 送り直しを見分ける値。同じ操作を送り直すときは、同じ値を入れる
+  string request_id = 3;
+}
+
+message CreateReservationResponse {
+  string reservation_id = 1;
+}

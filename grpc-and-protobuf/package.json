@@ -1,0 +1,36 @@
+{
+  "name": "grpc-and-protobuf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "buf generate proto -o src/gen && buf generate variants/renamed -o src/gen-variants/renamed && buf generate variants/renumbered -o src/gen-variants/renumbered && buf generate variants/reused -o src/gen-variants/reused && buf generate variants/removed -o src/gen-variants/removed",
+    "breaking": "buf breaking proto --against released",
+    "demo": "tsx src/demo.ts",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --dir src"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "@connectrpc/connect": "^2.4.2",
+    "@connectrpc/connect-node": "^2.4.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "^1.76.0",
+    "@bufbuild/protoc-gen-es": "^2.17.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
