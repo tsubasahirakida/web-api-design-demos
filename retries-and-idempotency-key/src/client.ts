@@ -86,7 +86,7 @@ export async function reserveWithRetry({
         type === problemTypes.alreadyReserved
       // 不明を挟んだあとは、401 などが返っても確定にしない
       if (recorded || (!retry && !unknown)) return { state: 'done', res }
-      unknown ||= inProgress || res.status >= 500
+      unknown ||= inProgress || res.status === 408 || res.status >= 500
       if (!retry) return { state: 'unknown', status }
     } catch (error) {
       // 届いたのかどうか分からない

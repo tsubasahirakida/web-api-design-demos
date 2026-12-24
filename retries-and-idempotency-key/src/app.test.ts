@@ -1,3 +1,4 @@
+import { Hono } from 'hono'
 import { describe, expect, it } from 'vitest'
 import { createApp } from './app.js'
 import { backoffMs, reserveWithRetry } from './client.js'
@@ -150,6 +151,16 @@ describe('クライアント', () => {
       const again = await send(true)
       expect(again.state === 'done' && again.res.status).toBe(201)
       expect(await count(app)).toBe(1)
+    })
+  })
+
+  it('408 のあとの 401 は、確定にしない', async () => {
+    let posts = 0
+    const app = new Hono().post('*', (c) =>
+      c.body(null, ++posts === 1 ? 408 : 401),
+    )
+    await withServer(app, async (send) => {
+      expect(await send()).toEqual({ state: 'unknown', status: 401 })
     })
   })
 
