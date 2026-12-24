@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package booking.v1;
+
+// サーバとクライアントが、この定義を共有する
+service BookingService {
+  rpc GetEvent(GetEventRequest) returns (GetEventResponse);
+  rpc CreateReservation(CreateReservationRequest)
+      returns (CreateReservationResponse);
+}
+
+message Event {
+  string id = 1;
+  string title = 2;
+  int32 capacity = 3;
+  int32 reserved_count = 4;
+}
+
+message GetEventRequest {
+  string event_id = 1;
+}
+
+message GetEventResponse {
+  Event event = 1;
+}
+
+message CreateReservationRequest {
+  string event_id = 1;
+  string user_id = 2;
+}
+
+message CreateReservationResponse {
+  string reservation_id = 1;
+}

@@ -1,0 +1,3 @@
+# buf generate が作るファイルは整形しない
+src/gen/
+dist/
